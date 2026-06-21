@@ -345,7 +345,7 @@ let lastX = null, lastY = null;
 let isHandDetected = false;
 
 // Smoothing buffer
-const SMOOTH = 5;
+const SMOOTH = 2;
 const xBuf = [], yBuf = [];
 
 // Undo stack (ImageData snapshots)
@@ -495,9 +495,9 @@ function initHandTracking(videoEl) {
 
   hands.setOptions({
     maxNumHands: 1,
-    modelComplexity: 1,
-    minDetectionConfidence: 0.7,
-    minTrackingConfidence: 0.6
+    modelComplexity: 0,
+    minDetectionConfidence: 0.6,
+    minTrackingConfidence: 0.5
   });
 
   hands.onResults(results => {
@@ -514,7 +514,7 @@ function initHandTracking(videoEl) {
 
       // 👆 دايماً يرسم لما يشوف الإصبع
       if (!fingerActive) {
-        beginStroke(sx, sy);
+        beginStroke(x, y);
         fingerActive = true;
       } else {
         drawTo(sx, sy);
@@ -540,7 +540,7 @@ function initHandTracking(videoEl) {
 
   const cam = new Camera(videoEl, {
     onFrame: async () => { await hands.send({ image: videoEl }); },
-    width: 640, height: 480
+    width: 320, height: 240
   });
   cam.start();
 }
